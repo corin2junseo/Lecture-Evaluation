@@ -1,0 +1,132 @@
+CREATE DATABASE LectureEvaluation;
+
+USE LectureEvaluation;
+
+CREATE TABLE USER(
+	userid varchar(20) primary key,
+	userpw varchar(64),
+	useremail varchar(64),
+	useremailhash varchar(64),
+	useremailchecked boolean
+	);
+	
+
+
+	
+lectureName:강좌명
+professorName:강사명
+lectureYear:수강연도
+semesterDivide:학기 (봄~겨울)
+lectureDivide:강의 구분(요리,음악,미술,유아,운동)
+evaluationTitle:평가제목
+evaluationContent:평가내용
+totalScore:평점 a~f 
+kindScore: 친절함 a~f
+comfortableScore:진도 a~f
+lectureScore:강의력 a~f
+likeCount : 좋아요 개수
+
+CREATE TABLE EVALUATION(
+	evID int primary key auto_increment,
+	userid varchar(20),
+	lectureName varchar(50),
+	professorName varchar(20),
+	lectureYear int,
+	semesterDivide varchar(20),
+	lectureDivide varchar(20),
+	evaluationTitle varchar(50),
+	evaluationContent varchar(2048),
+	totalScore varchar(5),
+	kindScore varchar(5),
+	comfortableScore varchar(5),
+	lectureScore varchar(5),
+	likeCount int
+	);
+
+
+CREATE TABLE LIKEY(
+	userid varchar(20),
+	evID int,
+	userIP varchar(50)
+	);
+	
+ALTER TABLE LIKEY ADD PRIMARY KEY(userid,evID);
+
+
+
+
+CREATE TABLE ENROL(
+
+	erID int primary key auto_increment,
+	lectureName varchar(50),
+	professorName varchar(20),
+	price int,
+	proprice int,
+	place varchar(50),
+	lectureDivide varchar(20),
+	lectureDay varchar(20),
+	lectureTime varchar(50),
+	erContent varchar(512),
+	erImg varchar(100),
+	enrol_likeCount int,
+	erFlag int
+	);
+	
+	ALTER TABLE enrol ADD COLUMN erStock int;
+	ALTER TABLE enrol ADD COLUMN stDate DATE;
+	ALTER TABLE enrol ADD COLUMN edDate DATE;
+	+정원 erStock
+	+시작일 stDate
+	+종료일 edDate
+
+	
+CREATE TABLE LIKEY_ENROL(
+	userid varchar(20),
+	erID int,
+	userIP varchar(50)
+	);
+ALTER TABLE LIKEY_ENROL ADD PRIMARY KEY(userid,erID);
+	
+CREATE TABLE CARTLIST(
+	cartID int primary key auto_increment,
+	userid varchar(20),
+	erID int,
+	cartStock int,
+	lectureName varchar(50), 
+	erImg varchar(100),
+	price int
+	);
+	
+CREATE TABLE CART(
+	cartID int primary key auto_increment,
+	userid varchar(20),
+	erID int,
+	cartStock int
+	);
+	
+CREATE TABLE SUGANG(
+	suID int primary key auto_increment,
+	userid varchar(20),
+	erID int,	
+	suDate Date,
+	suFlag int
+	);		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
